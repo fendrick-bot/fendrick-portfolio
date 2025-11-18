@@ -31,37 +31,84 @@ export default function Portfolio() {
     element?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const [openAchievement, setOpenAchievement] = useState<number | null>(null)
+
+  const achievements = [
+    {
+      title: 'Hackathon Winner',
+      issuer: 'Inter-College AI Cup',
+      date: '2024',
+      detail:
+        'Built a real-time emotion recognition prototype that placed first. I led the model integration and frontend dashboard which displayed live metrics and model confidence.',
+      link: '#'
+    },
+    {
+      title: 'Certificate of Excellence',
+      issuer: 'Patna University',
+      date: '2024',
+      detail:
+        'Awarded for outstanding performance in Software Engineering. Recognized for top project submission and academic excellence across core modules.',
+      link: '#'
+    },
+    {
+      title: 'Top 10 Finalist',
+      issuer: 'LPU CodeRush',
+      date: '2025',
+      detail:
+        'Reached finals among 500+ teams for a scalable collaboration platform. Focused on real-time data sync, horizontal scaling, and UX polish.',
+      link: '#'
+    },
+    {
+      title: 'Google Cloud Certified',
+      issuer: 'Google',
+      date: '2024',
+      detail:
+        'Hands-on certification covering cloud fundamentals, storage, compute, and networking. Applied cloud patterns in multiple personal projects.',
+      link: '#'
+    },
+    {
+      title: 'AWS Academy Graduate',
+      issuer: 'AWS Academy',
+      date: '2024',
+      detail:
+        'Completed AWS Academy sequence with focus on cloud architecting and infrastructure best practices for production systems.',
+      link: '#'
+    },
+    {
+      title: 'Microsoft Learn Ambassador',
+      issuer: 'Microsoft Learn',
+      date: '2025',
+      detail:
+        'Nominated for community engagement and peer mentoring; organized hands-on workshops and demo sessions on cloud and ML topics.',
+      link: '#'
+    }
+  ]
+
   return (
     <div className="relative min-h-screen bg-white overflow-x-hidden">
-      {/* Animated Wavy Background */}
+      {/* Simplified subtle background */}
       <div className="fixed inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-50 via-white to-purple-50" />
-        <div className="absolute top-0 -left-4 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-wave" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-wave2" style={{ animationDelay: '2s' }} />
-        <div className="absolute -bottom-8 left-20 w-96 h-96 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-wave" style={{ animationDelay: '4s' }} />
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-fuchsia-300 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-wave2" style={{ animationDelay: '6s' }} />
+        <div className="absolute inset-0 bg-gradient-to-b from-white to-purple-50 opacity-60" />
       </div>
 
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/70 border-b border-purple-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="text-2xl font-bold gradient-text">AR</div>
-            <div className="hidden md:flex space-x-1">
-              {['Home', 'About', 'Education', 'Skills', 'Projects', 'Achievements', 'Contact'].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => scrollToSection(item.toLowerCase())}
-                  className={`px-4 py-2 rounded-lg transition-all duration-300 ${
-                    activeSection === item.toLowerCase()
-                      ? 'bg-purple-600 text-white'
-                      : 'text-gray-700 hover:bg-purple-50'
-                  }`}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
+      {/* Centered floating navigation (minimal) */}
+      <nav className="fixed left-1/2 top-6 z-50 transform -translate-x-1/2">
+        <div className="nav-floating flex items-center gap-2">
+          <div className="text-lg font-semibold gradient-underline px-2">AR</div>
+          <div className="hidden sm:flex items-center gap-1">
+            {['Home', 'About', 'Projects', 'Contact'].map((item) => (
+              <button
+                key={item}
+                onClick={() => scrollToSection(item.toLowerCase())}
+                className={`text-sm px-3 py-2 rounded-md transition ${
+                  activeSection === item.toLowerCase()
+                    ? 'bg-purple-50 text-purple-600 font-medium'
+                    : 'text-gray-700 hover:bg-purple-50'
+                }`}
+              >
+                {item}
+              </button>
+            ))}
           </div>
         </div>
       </nav>
@@ -69,13 +116,13 @@ export default function Portfolio() {
       {/* Hero Section */}
       <section id="home" className="min-h-screen flex items-center justify-center pt-16 px-4">
         <div className="max-w-6xl mx-auto text-center">
-          <div className="animate-fadeInUp">
-            <div className="inline-block mb-4 px-6 py-2 rounded-full bg-purple-100 text-purple-700 text-sm font-medium">
+            <div className="animate-fadeInUp">
+            <div className="inline-block mb-4 px-6 py-2 chip bg-accent text-purple-700 text-sm font-medium" style={{background: 'var(--accent)'}}>
               Full-Stack Developer & Tech Innovator
             </div>
           </div>
           <h1 className="text-6xl md:text-8xl font-bold mb-6 animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
-            <span className="gradient-text">Aditya Raj</span>
+            <span className="">Aditya Raj</span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.4s' }}>
             Transforming creative ideas into powerful digital solutions through AI, Cloud Computing, and Scalable Architectures
@@ -83,20 +130,20 @@ export default function Portfolio() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fadeInUp" style={{ animationDelay: '0.6s' }}>
             <button
               onClick={() => scrollToSection('projects')}
-              className="px-8 py-4 bg-purple-600 text-white rounded-full font-semibold hover:bg-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-purple-300"
+              className="btn-primary"
             >
               View My Work
             </button>
             <button
               onClick={() => scrollToSection('contact')}
-              className="px-8 py-4 bg-white text-purple-600 rounded-full font-semibold border-2 border-purple-600 hover:bg-purple-50 transform hover:scale-105 transition-all duration-300"
+              className="btn-ghost"
             >
               Get In Touch
             </button>
           </div>
-          <div className="mt-16 flex justify-center gap-8 animate-fadeInUp" style={{ animationDelay: '0.8s' }}>
+            <div className="mt-12 flex justify-center gap-8 animate-fadeInUp" style={{ animationDelay: '0.8s' }}>
             <div className="text-center">
-              <div className="text-4xl font-bold text-purple-600">6+</div>
+              <div className="text-3xl font-semibold text-purple-600">6+</div>
               <div className="text-gray-600 text-sm">Major Projects</div>
             </div>
             <div className="text-center">
@@ -114,52 +161,45 @@ export default function Portfolio() {
       {/* About Section */}
       <section id="about" className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-16 gradient-text">About Me</h2>
+          <h2 className="text-4xl font-semibold text-center mb-12">About Me</h2>
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-purple-100 transform hover:scale-105 transition-all duration-300">
-                <h3 className="text-2xl font-bold text-purple-600 mb-4">Current Journey</h3>
-                <p className="text-gray-700 leading-relaxed">
-                  Pursuing my Master of Computer Applications (MCA) from Lovely Professional University (LPU), Phagwara, Punjab (2025–2027), building upon my Bachelor of Computer Applications (BCA) from Patna College, Patna University (2022–2025).
+              <div className="card p-6">
+                <h3 className="text-2xl font-semibold text-purple-600 mb-2">Current Journey</h3>
+                <p className="text-gray-700 leading-relaxed text-sm">
+                  Pursuing Master of Computer Applications (MCA) at Lovely Professional University (2025–2027). Previously completed BCA from Patna College (2022–2025). Focus areas: full-stack systems, cloud-native design, and ML-enabled pipelines.
                 </p>
               </div>
-              <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-purple-100 transform hover:scale-105 transition-all duration-300">
-                <h3 className="text-2xl font-bold text-purple-600 mb-4">Passion & Drive</h3>
-                <p className="text-gray-700 leading-relaxed">
-                  I'm deeply driven by transforming creative ideas into powerful, real-world digital solutions. My expertise spans frontend and backend development, cloud-based systems, and AI-driven applications.
+              <div className="card p-6">
+                <h3 className="text-2xl font-semibold text-purple-600 mb-2">Passion & Drive</h3>
+                <p className="text-gray-700 leading-relaxed text-sm">
+                  I build pragmatic products combining clean UX and reliable backends. I enjoy shipping features end-to-end — from ideation and data modeling to deployment and monitoring.
                 </p>
               </div>
             </div>
             <div className="relative">
-              <div className="bg-gradient-to-br from-purple-600 to-fuchsia-600 rounded-3xl p-8 text-white shadow-2xl transform hover:rotate-1 transition-all duration-300">
-                <h3 className="text-3xl font-bold mb-6">What I Do</h3>
-                <div className="space-y-4">
+              <div className="card card-3d p-6">
+                <h3 className="text-3xl font-bold mb-4">What I Do</h3>
+                <div className="space-y-4 text-sm">
                   <div className="flex items-start gap-3">
-                    <div className="w-2 h-2 bg-white rounded-full mt-2"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2" style={{background:'var(--primary)'}}></div>
                     <div>
                       <div className="font-semibold">Design scalable architectures</div>
-                      <div className="text-purple-100 text-sm">Building robust, future-proof systems</div>
+                      <div className="text-muted text-xs">Event-driven, microservices, and serverless-first approaches</div>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-2 h-2 bg-white rounded-full mt-2"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2" style={{background:'var(--primary)'}}></div>
                     <div>
                       <div className="font-semibold">Develop intelligent APIs</div>
-                      <div className="text-purple-100 text-sm">Creating efficient backend solutions</div>
+                      <div className="text-muted text-xs">Versioned, documented, and secure APIs with observability</div>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="w-2 h-2 bg-white rounded-full mt-2"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full mt-2" style={{background:'var(--primary)'}}></div>
                     <div>
                       <div className="font-semibold">Craft intuitive interfaces</div>
-                      <div className="text-purple-100 text-sm">Enhancing user experience through design</div>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="w-2 h-2 bg-white rounded-full mt-2"></div>
-                    <div>
-                      <div className="font-semibold">Implement AI solutions</div>
-                      <div className="text-purple-100 text-sm">Leveraging machine learning for innovation</div>
+                      <div className="text-muted text-xs">Accessible and responsive UIs using React/Next and design systems</div>
                     </div>
                   </div>
                 </div>
@@ -172,14 +212,14 @@ export default function Portfolio() {
       {/* Education Section */}
       <section id="education" className="py-20 px-4 bg-gradient-to-b from-purple-50/50 to-white">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-16 gradient-text">Education</h2>
+          <h2 className="text-4xl font-semibold text-center mb-12">Education</h2>
           <div className="relative">
             <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-purple-600 to-fuchsia-600 hidden md:block"></div>
             
             <div className="space-y-12">
               <div className="md:flex md:justify-end md:w-1/2 md:ml-auto relative">
-                <div className="bg-white rounded-3xl p-8 shadow-xl border border-purple-200 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                  <div className="inline-block px-4 py-1 bg-purple-600 text-white rounded-full text-sm mb-4">
+                <div className="bg-white rounded-md p-6 shadow border border-gray-100 transition-all duration-200 transform hover:-translate-y-1">
+                  <div className="inline-block px-4 py-1 bg-purple-600 text-white rounded-sm text-sm mb-4">
                     2025 – 2027
                   </div>
                   <h3 className="text-2xl font-bold text-purple-600 mb-2">Master of Computer Applications</h3>
@@ -189,8 +229,8 @@ export default function Portfolio() {
               </div>
 
               <div className="md:flex md:justify-start md:w-1/2 md:mr-auto relative">
-                <div className="bg-white rounded-3xl p-8 shadow-xl border border-purple-200 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                  <div className="inline-block px-4 py-1 bg-purple-600 text-white rounded-full text-sm mb-4">
+                <div className="bg-white rounded-md p-6 shadow border border-gray-100 transition-all duration-200 transform hover:-translate-y-1">
+                  <div className="inline-block px-4 py-1 bg-purple-600 text-white rounded-sm text-sm mb-4">
                     2022 – 2025
                   </div>
                   <h3 className="text-2xl font-bold text-purple-600 mb-2">Bachelor of Computer Applications</h3>
@@ -206,69 +246,69 @@ export default function Portfolio() {
       {/* Skills Section */}
       <section id="skills" className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-16 gradient-text">Technical Expertise</h2>
+          <h2 className="text-4xl font-semibold text-center mb-12">Technical Expertise</h2>
           
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-purple-100 hover:shadow-2xl transition-all duration-300">
+            <div className="bg-white p-6 rounded-md shadow border border-gray-100 transition-all duration-200">
               <h3 className="text-2xl font-bold text-purple-600 mb-6">Languages</h3>
               <div className="flex flex-wrap gap-2">
                 {['Go', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C/C++'].map((skill) => (
-                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
+                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-md text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
                     {skill}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-purple-100 hover:shadow-2xl transition-all duration-300">
+            <div className="bg-white p-6 rounded-md shadow border border-gray-100 transition-all duration-200">
               <h3 className="text-2xl font-bold text-purple-600 mb-6">Frontend</h3>
               <div className="flex flex-wrap gap-2">
                 {['React', 'Next.js', 'Tailwind CSS', 'React Native', 'HTML5', 'CSS3'].map((skill) => (
-                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
+                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-md text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
                     {skill}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-purple-100 hover:shadow-2xl transition-all duration-300">
+            <div className="bg-white p-6 rounded-md shadow border border-gray-100 transition-all duration-200">
               <h3 className="text-2xl font-bold text-purple-600 mb-6">Backend</h3>
               <div className="flex flex-wrap gap-2">
                 {['Node.js', 'Express', 'Gin (Go)', 'REST APIs', 'WebRTC', 'Socket.IO'].map((skill) => (
-                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
+                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-md text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
                     {skill}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-purple-100 hover:shadow-2xl transition-all duration-300">
+            <div className="bg-white p-6 rounded-md shadow border border-gray-100 transition-all duration-200">
               <h3 className="text-2xl font-bold text-purple-600 mb-6">Databases</h3>
               <div className="flex flex-wrap gap-2">
                 {['PostgreSQL', 'MongoDB', 'MySQL', 'Supabase', 'Redis'].map((skill) => (
-                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
+                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-md text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
                     {skill}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-purple-100 hover:shadow-2xl transition-all duration-300">
+            <div className="bg-white p-6 rounded-md shadow border border-gray-100 transition-all duration-200">
               <h3 className="text-2xl font-bold text-purple-600 mb-6">Cloud & DevOps</h3>
               <div className="flex flex-wrap gap-2">
                 {['AWS', 'Docker', 'GitHub Actions', 'CI/CD', 'Nginx'].map((skill) => (
-                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
+                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-md text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
                     {skill}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-purple-100 hover:shadow-2xl transition-all duration-300">
+            <div className="bg-white p-6 rounded-md shadow border border-gray-100 transition-all duration-200">
               <h3 className="text-2xl font-bold text-purple-600 mb-6">AI/ML</h3>
               <div className="flex flex-wrap gap-2">
                 {['TensorFlow', 'Keras', 'OpenCV', 'U-Net', 'NumPy', 'Pandas'].map((skill) => (
-                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
+                  <span key={skill} className="px-4 py-2 bg-purple-100 text-purple-700 rounded-md text-sm font-medium hover:bg-purple-200 transition-colors cursor-default">
                     {skill}
                   </span>
                 ))}
@@ -281,7 +321,7 @@ export default function Portfolio() {
       {/* Projects Section */}
       <section id="projects" className="py-20 px-4 bg-gradient-to-b from-white to-purple-50/50">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-16 gradient-text">Featured Projects</h2>
+          <h2 className="text-4xl font-semibold text-center mb-12">Featured Projects</h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
@@ -289,65 +329,95 @@ export default function Portfolio() {
                 title: 'Emo.AI',
                 subtitle: 'Emotion Detection System',
                 tech: 'Python • TensorFlow • React',
-                description: 'Real-time facial emotion recognition using CNN and deep learning models with full-stack dashboard.',
+                duration: '2024',
+                role: 'Lead developer (ML + Frontend)',
+                features: ['Real-time face detection', 'CNN-based emotion classifier', 'Dashboard with analytics'],
+                description: 'Real-time facial emotion recognition platform with a production dashboard for analytics and model monitoring.',
+                link: '#',
                 color: 'from-purple-600 to-purple-800'
               },
               {
                 title: 'Brainstorm',
                 subtitle: 'Collaboration Platform',
                 tech: 'Go • WebRTC • Next.js',
-                description: 'Discord-like platform with real-time voice/video, collaborative whiteboard using CRDT sync.',
+                duration: '2023–2024',
+                role: 'Backend & realtime engineer',
+                features: ['Low-latency voice/video', 'CRDT collaborative whiteboard', 'Horizontal scaling with Go services'],
+                description: 'A collaborative app enabling real-time audio/video and a synchronized whiteboard using CRDTs for conflict-free collaboration.',
+                link: '#',
                 color: 'from-fuchsia-600 to-pink-600'
               },
               {
                 title: 'UHI Detector',
                 subtitle: 'Urban Heat Analysis',
                 tech: 'Python • Landsat-8 • NumPy',
-                description: 'Tool for identifying urban heat zones using satellite imagery and thermal mapping techniques.',
+                duration: '2023',
+                role: 'Data engineer',
+                features: ['Satellite preprocessing', 'Thermal anomaly detection', 'GeoJSON visualizations'],
+                description: 'Pipeline to process Landsat-8 imagery and extract urban heat island metrics with map-based visualizations.',
+                link: '#',
                 color: 'from-violet-600 to-purple-700'
               },
               {
                 title: 'Building Footprint Extraction',
                 subtitle: 'Satellite Segmentation',
                 tech: 'TensorFlow • U-Net • ResNet50',
-                description: 'Semantic segmentation of satellite images for detecting and segmenting urban structures.',
+                duration: '2022',
+                role: 'Research & model training',
+                features: ['U-Net semantic segmentation', 'Post-processing for vector export', 'Accuracy improvements using ResNet backbone'],
+                description: 'Semantic segmentation project to detect and vectorize building footprints from aerial imagery using U-Net.',
+                link: '#',
                 color: 'from-purple-700 to-indigo-600'
               },
               {
                 title: 'Luxe Roofing',
                 subtitle: 'Management System',
                 tech: 'Next.js • Supabase • TypeScript',
-                description: 'Advanced customer & project management with optimized data models and validation layers.',
+                duration: '2024',
+                role: 'Full-stack engineer',
+                features: ['Customer & project management', 'Role-based access', 'Automated invoicing workflows'],
+                description: 'Business management application for contractors with customer and project tracking, and automated billing.',
+                link: '#',
                 color: 'from-pink-600 to-fuchsia-700'
               },
               {
                 title: 'Go Auth Service',
                 subtitle: 'Authentication Microservice',
                 tech: 'Go • Gin • PostgreSQL • JWT',
-                description: 'Production-grade auth service with rate limiting, IP throttling, and role-based access control.',
+                duration: '2024',
+                role: 'Backend architect',
+                features: ['JWT auth', 'Rate limiting', 'IP throttling & RBAC'],
+                description: 'Lightweight authentication microservice supporting JWT, rate limits, and role-based access control for distributed systems.',
+                link: '#',
                 color: 'from-indigo-600 to-purple-600'
               }
             ].map((project, index) => (
               <div
                 key={project.title}
-                className="group relative bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2"
+                className="group relative bg-white card card-3d overflow-hidden transition-all duration-300"
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
-                <div className="relative p-8 z-10">
+                <div className={`absolute inset-0 ${project.color} opacity-6`}></div>
+                <div className="relative p-6 z-10">
                   <div className="mb-4">
-                    <h3 className="text-2xl font-bold text-purple-900 group-hover:text-white transition-colors">
+                    <h3 className="text-2xl font-bold text-purple-900 transition-colors">
                       {project.title}
                     </h3>
-                    <div className="text-purple-600 group-hover:text-purple-100 transition-colors font-medium">
-                      {project.subtitle}
-                    </div>
+                    <div className="text-purple-600 transition-colors font-medium">{project.subtitle} · <span className="text-sm text-muted">{project.duration}</span></div>
                   </div>
-                  <div className="text-sm text-gray-500 group-hover:text-purple-200 transition-colors mb-4 font-mono">
+                  <div className="text-sm text-gray-500 transition-colors mb-4 font-mono">
                     {project.tech}
                   </div>
-                  <p className="text-gray-700 group-hover:text-white transition-colors leading-relaxed">
-                    {project.description}
+                  <p className="text-gray-700 transition-colors leading-relaxed mb-3">
+                    {project.features ? project.features.join(' · ') : project.description}
                   </p>
+                  <div className="flex items-center justify-between">
+                    <div className="text-sm text-muted">Role: <span className="text-gray-800">{project.role}</span></div>
+                    {project.link && (
+                      <a href={project.link} className="text-sm btn-ghost" aria-label={`Open ${project.title}`}>
+                        View
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
@@ -358,29 +428,47 @@ export default function Portfolio() {
       {/* Achievements Section */}
       <section id="achievements" className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-16 gradient-text">Achievements & Recognition</h2>
+          <h2 className="text-4xl font-semibold text-center mb-12">Achievements & Recognition</h2>
           
           <div className="grid md:grid-cols-2 gap-6">
-            {[
-              { title: 'Hackathon Winner', detail: 'Inter-College Level - AI-based emotion recognition app in 24 hours' },
-              { title: 'Certificate of Excellence', detail: 'Outstanding performance in Software Engineering, Patna University 2024' },
-              { title: 'Top 10 Finalist', detail: 'LPU CodeRush Hackathon 2025, among 500+ teams' },
-              { title: 'Google Cloud Certified', detail: 'Cloud Fundamentals - Hands-on with cloud computing and APIs' },
-              { title: 'AWS Academy Graduate', detail: 'Cloud Foundations & Cloud Architecting' },
-              { title: 'Microsoft Learn Ambassador', detail: 'Nominated - Engaged in peer mentoring and tech workshops' }
-            ].map((achievement, index) => (
-              <div
-                key={achievement.title}
-                className="bg-gradient-to-br from-purple-600 to-fuchsia-600 rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
-              >
-                <h3 className="text-xl font-bold mb-2">{achievement.title}</h3>
-                <p className="text-purple-100">{achievement.detail}</p>
-              </div>
-            ))}
-          </div>
+              {achievements.map((a, idx) => (
+                <div
+                  key={a.title}
+                  className={`card achievement p-4 cursor-pointer ${openAchievement === idx ? 'expanded' : ''}`}
+                  onClick={() => setOpenAchievement(openAchievement === idx ? null : idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') setOpenAchievement(openAchievement === idx ? null : idx)
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={openAchievement === idx}
+                >
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900">{a.title}</h3>
+                      <div className="text-sm text-muted">{a.issuer} · {a.date}</div>
+                    </div>
+                    <div className={`chev ${openAchievement === idx ? 'rotate' : ''}`} aria-hidden>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+                  </div>
 
-          <div className="mt-12 bg-white/60 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-purple-100">
-            <h3 className="text-2xl font-bold text-purple-600 mb-6">Certifications</h3>
+                  <div className="achievement-content mt-3" style={{ maxHeight: openAchievement === idx ? '260px' : '0' }}>
+                    <p className="text-sm text-gray-700 mb-3">{a.detail}</p>
+                    {a.link && (
+                      <a href={a.link} className="btn-ghost text-sm inline-block" onClick={(e) => e.stopPropagation()}>
+                        View details
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+          <div className="mt-12 bg-white p-6 rounded-md shadow border border-gray-100">
+            <h3 className="text-2xl font-bold text-purple-600 mb-4">Certifications</h3>
             <div className="grid sm:grid-cols-2 gap-4">
               {[
                 'Full-Stack Web Development (React + Node.js)',
@@ -401,9 +489,9 @@ export default function Portfolio() {
       {/* Future Goals Section */}
       <section className="py-20 px-4 bg-gradient-to-b from-purple-50/50 to-white">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-12 gradient-text">Future Vision</h2>
-          <div className="bg-gradient-to-br from-purple-600 via-fuchsia-600 to-pink-600 rounded-3xl p-12 text-white shadow-2xl">
-            <p className="text-xl leading-relaxed text-center max-w-4xl mx-auto">
+          <h2 className="text-4xl font-semibold text-center mb-8">Future Vision</h2>
+          <div className="bg-purple-600 rounded-md p-8 text-white shadow-md">
+            <p className="text-lg leading-relaxed text-center max-w-4xl mx-auto">
               I aim to evolve as a <span className="font-bold">Full-Stack AI Engineer and Tech Architect</span>, combining my interests in software development, cloud computing, and artificial intelligence to build impactful products. My long-term vision is to contribute to <span className="font-bold">large-scale real-time systems</span> and <span className="font-bold">AI-powered platforms</span> that solve real-world challenges through technology.
             </p>
           </div>
@@ -413,14 +501,14 @@ export default function Portfolio() {
       {/* Contact Section */}
       <section id="contact" className="py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-5xl font-bold mb-8 gradient-text">Let's Build Something Amazing</h2>
+          <h2 className="text-5xl font-bold mb-8 gradient-underline">Let's Build Something Amazing</h2>
           <p className="text-xl text-gray-600 mb-12">
             I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="mailto:adityaraj@example.com"
-              className="px-8 py-4 bg-purple-600 text-white rounded-full font-semibold hover:bg-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-purple-300"
+              className="px-8 py-4 bg-purple-600 text-white rounded-md font-semibold hover:bg-purple-700 transform hover:scale-105 transition-all duration-200 shadow"
             >
               Send Me an Email
             </a>
@@ -428,7 +516,7 @@ export default function Portfolio() {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 bg-white text-purple-600 rounded-full font-semibold border-2 border-purple-600 hover:bg-purple-50 transform hover:scale-105 transition-all duration-300"
+              className="px-8 py-4 bg-white text-purple-600 rounded-md font-semibold border border-gray-200 hover:bg-purple-50 transform hover:scale-105 transition-all duration-200"
             >
               Connect on LinkedIn
             </a>

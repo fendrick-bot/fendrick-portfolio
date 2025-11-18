@@ -2,20 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: theme('colors.white');
-    --foreground: theme('colors.gray.900');
-  }
+/* Base variables: use simple color variables instead of theme() calls
+   to avoid PostCSS function usage in plain CSS files. */
+:root {
+  --bg: #FBFAFE; /* very light purple-tinted */
+  --surface: #FFFFFF;
+  --fg: #0F172A; /* darker text */
+  --muted: #6B7280; /* gray-500 */
+  --primary: #7C3AED; /* light purple */
+  --primary-600: #6D28D9;
+  --accent: #EDE9FE; /* pale purple surface */
+  --border: rgba(109,40,217,0.08);
 }
 
-@layer base {
-  * {
-    @apply border-purple-100;
-  }
-  body {
-    @apply bg-white text-gray-900;
-  }
+/* Keep base styles minimal and avoid @apply on global selector to
+   prevent PostCSS errors in some toolchains. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(180deg, var(--bg), #FBF8FF);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Card and 3D styles (kept in plain CSS to avoid @apply issues) */
+.card {
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(113, 76, 255, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(113, 76, 255, 0.08), 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+/* Mild 3D layered effect for hero/project cards */
+.card-3d {
+  position: relative;
+}
+.card-3d::before,
+.card-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  z-index: -1;
+}
+.card-3d::before {
+  background: linear-gradient(135deg, rgba(124,58,237,0.06), rgba(109,40,217,0.02));
+  transform: translate(8px, 10px) scale(0.99);
+  filter: blur(12px);
+}
+.card-3d::after {
+  background: linear-gradient(180deg, rgba(124,58,237,0.02), transparent);
+  transform: translate(16px, 18px) scale(0.98);
+  filter: blur(24px);
+}
+
+/* Primary button neutral flat style */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border-radius: 6px;
+  padding: 0.9rem 1.6rem;
+  border: none;
+  box-shadow: 0 8px 24px rgba(109,40,217,0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(109,40,217,0.12); }
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--primary-600);
+  border-radius: 6px;
+  padding: 0.9rem 1.6rem;
+  border: 1px solid rgba(109,40,217,0.08);
+}
+
+/* Smaller utility */
+.chip { border-radius: 6px; padding: 0.28rem 0.7rem; font-size: .85rem; }
+
+/* Achievements / interactive expansions */
+.achievement { background: linear-gradient(180deg, var(--surface), rgba(255,255,255,0.98)); }
+.achievement { border: 1px solid rgba(109,40,217,0.06); }
+.achievement .chev { color: var(--primary-600); transition: transform 220ms ease; }
+.achievement .chev.rotate { transform: rotate(180deg); }
+.achievement .achievement-content { overflow: hidden; transition: max-height 280ms ease, opacity 220ms ease; opacity: 0; }
+.achievement.expanded .achievement-content { opacity: 1; }
+
+/* Muted / utility text */
+.text-muted { color: var(--muted); }
+
+/* Floating nav (centered pill) */
+.nav-floating {
+  background: rgba(255,255,255,0.92);
+  border-radius: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+  backdrop-filter: blur(6px);
 }
 
 /* Animated Wavy Gradient Background */
@@ -153,9 +244,3 @@
 }
 
 /* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #9333ea, #ec4899, #f59e0b);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
